@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/easytimer.js@4.5.0/dist/easytimer.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <title>Сравнение алгоритмов сортировки</title>
+</head>
+<body>
+    <div class="main-container">
+        <h1 class="main-h1">Сравнение алгоритмов сортировки</h1>
+        <h3 class="main-h3">Выберите нужные алгоритмы и начните сортировку</h2>
+        <div class="header-container card">
+            <div class="row arr-size-row">
+                <div>
+                    <label for="arrSizeInput">Размер массивов:</label>
+                    <input id="arrSizeInput" type="number" value="30">
+                </div>
+
+                <div>
+                    <label for="speedSelect">Скорость анимации(один шаг):</label>
+                    <select id="speedSelect" >
+                        <option value="10">10 ms</option>
+                        <option value="30">30 ms</option>
+                        <option value="50">50 ms</option>
+                        <option value="100">100 ms</option>
+                        <option value="200">200 ms</option>
+                        <option value="500">500 ms</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row select-sorts-row">
+                <label for="">Выберите алгоритмы для сравнения:</label>
+                <div id="sortsToCompareSelectDiv" class="checkbox-group">
+                </div>
+            </div>
+            <div class="row buttons-row">
+                <button id="generateArrayButton">🔀 Сгенерировать массив</button>
+                <button id="startSortingButton"disabled>▶ Начать сортировку</button>
+                <button id="stopSortingButton"disabled>⏸ Пауза</button>
+                <button id="resetButton"disabled>⏹ Сброс</button>
+            </div>
+        </div>
+
+        <div id="sortsList">
+        </div>
+    </div>
+
+    <script src="script.js" type="module"></script>
+</body>
+</html>
