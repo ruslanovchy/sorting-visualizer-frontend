@@ -102,11 +102,25 @@ function createSortCard(algorithm) {
     arrayContainer.id = `array-${algorithm.name}`;
 
     const max = Math.max(...randomArray);
+    const showNumbers = shouldShowNumbers(randomArray.length);
+
+    if (!showNumbers) {
+        arrayContainer.classList.add('hide-numbers');
+    }
 
     randomArray.forEach((h, i) => {
         const bar = document.createElement("div");
         bar.className = "array-bar";
         bar.style.height = `${h / max * 100}%`;
+        
+        const numberLabel = document.createElement("div");
+        numberLabel.className = "array-bar-number";
+        if (!showNumbers) {
+            numberLabel.classList.add('hidden');
+        }
+        numberLabel.textContent = h;
+        bar.appendChild(numberLabel);
+        
         arrayContainer.appendChild(bar);
     });
 
@@ -306,19 +320,46 @@ function startAnimation(algorithm) {
 
 function updateArray(algorithm, array, highlights) {
     const arrayContainer = document.getElementById(`array-${algorithm}`);
-
+    
+    const currentBars = Array.from(arrayContainer.children);
+    
+    const oldPositions = new Map();
+    currentBars.forEach((bar, index) => {
+        const value = parseInt(bar.querySelector('.array-bar-number').textContent);
+        oldPositions.set(value, index);
+    });
+    
     arrayContainer.innerHTML = '';
-
-    array.forEach((h, i) => {
+    
+    array.forEach((h, newIndex) => {
         const bar = document.createElement("div");
         bar.className = "array-bar";
-        if (highlights.comparing && highlights.comparing.some(e => e == i)) {
+        
+        if (highlights.comparing && highlights.comparing.some(e => e == newIndex)) {
             bar.classList.add("comparing");
         }
-        else if (highlights.sorted && highlights.sorted.some(e => e == i)) {
+        else if (highlights.sorted && highlights.sorted.some(e => e == newIndex)) {
             bar.classList.add("sorted");
         }
+        
         bar.style.height = `${h / arrayMax * 100}%`;
+        
+        const numberLabel = document.createElement("div");
+        numberLabel.className = "array-bar-number";
+        numberLabel.textContent = h;
+        bar.appendChild(numberLabel);
+        
+        const oldIndex = oldPositions.get(h);
+        if (oldIndex !== undefined && oldIndex !== newIndex) {
+            bar.classList.add("moving");
+            const offset = (oldIndex - newIndex) * 100;
+            bar.style.transform = `translateX(${offset}%)`;
+            
+            setTimeout(() => {
+                bar.style.transform = 'translateX(0)';
+            }, 10);
+        }
+        
         arrayContainer.appendChild(bar);
     });
 }
@@ -336,7 +377,7 @@ function checkSortsToEnd() {
 
     if (isEnded) {
         console.log("ended")
-        toggleSortCheckboxes(false);
+        //toggleSortCheckboxes(false);
         stopSortingButton.disabled = true;
     }
 }
@@ -376,4 +417,17 @@ function toggleSortCheckboxes(mode) {
 function toggleGenerateAndStartButtons(mode) {
     generateArrayButton.disabled = mode == null ? !generateArrayButton.disabled : mode;
     startSortingButton.disabled = mode == null ? !startSortingButton.disabled : mode;
+}
+
+function getNumberVisibilityLimit() {
+    const sortCount = selectedAlgorithms.length;
+    if (sortCount === 0) return 55;
+    if (sortCount === 1) return 55;
+    if (sortCount === 2) return 35;
+    if (sortCount === 3) return 25;
+    return 20;
+}
+
+function shouldShowNumbers(arraySize) {
+    return arraySize <= getNumberVisibilityLimit();
 }

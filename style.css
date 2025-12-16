@@ -403,8 +403,14 @@ label {
     gap: 2px;
     background: #e5f4fd;
     margin: 10px 0px 10px 0px;
-    padding: 5px;
+    padding: 5px 5px 25px 5px;
     border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.array-container.hide-numbers {
+    padding: 5px 5px 5px 5px;
 }
 
 .array-bar {
@@ -414,6 +420,28 @@ label {
     background-size: 150% 150%;
     transition: all 0.35s ease;
     border-radius: 3px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 8px;
+    max-width: 50px;
+}
+
+.array-bar-number {
+    position: absolute;
+    bottom: -20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--paragraph-color);
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.array-bar-number.hidden {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .array-bar.sorted {
@@ -428,4 +456,8 @@ label {
 
 .array-bar:hover {
     background-position: right center;
+}
+
+.array-bar.moving {
+    transition: transform 0.5s ease, all 0.35s ease;
 }
